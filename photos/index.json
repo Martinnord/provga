@@ -1,0 +1,62 @@
+[
+  {
+    "id": "e4d23000-9aea-4074-a99b-35f878ceec01",
+    "src": "./photos/e4d23000-9aea-4074-a99b-35f878ceec01.jpg",
+    "lon": 18.0041305,
+    "lat": 59.3676728,
+    "azimuth": 297,
+    "heading": 315,
+    "meters": 331.2,
+    "title": "Dalvägen",
+    "date": "2026-07-28",
+    "author": "osmtch9",
+    "source": "https://api.panoramax.xyz/?pic=e4d23000-9aea-4074-a99b-35f878ceec01&xyz=315/0/0",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "6857be29-537a-4eb9-90ef-590550361187",
+    "src": "./photos/6857be29-537a-4eb9-90ef-590550361187.jpg",
+    "lon": 18.0039322,
+    "lat": 59.3677743,
+    "azimuth": 295,
+    "heading": 315,
+    "meters": 342.2,
+    "title": "Dalvägen",
+    "date": "2026-07-28",
+    "author": "osmtch9",
+    "source": "https://api.panoramax.xyz/?pic=6857be29-537a-4eb9-90ef-590550361187&xyz=315/0/0",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "1a0310d0-f19a-46e1-b3c9-ed498c7b16bb",
+    "src": "./photos/1a0310d0-f19a-46e1-b3c9-ed498c7b16bb.jpg",
+    "lon": 18.0036613,
+    "lat": 59.3679025,
+    "azimuth": 296,
+    "heading": 354,
+    "meters": 363.0,
+    "title": "Infarten vid Dalvägen",
+    "date": "2026-07-28",
+    "author": "osmtch9",
+    "source": "https://api.panoramax.xyz/?pic=1a0310d0-f19a-46e1-b3c9-ed498c7b16bb&xyz=354/0/0",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "68d38c17-83c9-425e-80bd-d35b0903bb35",
+    "src": "./photos/68d38c17-83c9-425e-80bd-d35b0903bb35.jpg",
+    "lon": 18.0047519,
+    "lat": 59.3683159,
+    "azimuth": 107,
+    "heading": 189,
+    "meters": 441.7,
+    "title": "Parkeringen från Pyramidvägen",
+    "date": "2026-07-28",
+    "author": "osmtch9",
+    "source": "https://api.panoramax.xyz/?pic=68d38c17-83c9-425e-80bd-d35b0903bb35&xyz=189/0/0",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

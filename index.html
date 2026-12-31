@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Provgå – en promenad i Solna</title>
+    <meta name="description" content="Tryck på play för att se promenaden på kartan och i ögonhöjd." />
+    <meta property="og:title" content="Provgå – en promenad i Solna" />
+    <meta property="og:description" content="Se vägen steg för steg med karta och gatubilder." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-C44JLVSr.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/maplibre-DCPjk1ZP.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-dSBtJo6X.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-STNQ7EjO.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1><img src="./mark.svg" alt="" width="36" height="36" />Provgå<span class="beta">Beta</span></h1>
+        <div class="trip">
+          <span class="origin"></span><span>Råsundavägen 77</span>
+          <i data-icon="right"></i>
+          <i data-icon="pin"></i><span>KINTO<span class="long-name">, Mall of Scandinavia</span></span>
+        </div>
+        <div class="top-actions">
+          <button id="steps-btn" aria-haspopup="dialog" aria-label="Alla steg" title="Alla steg">
+            <i data-icon="list"></i><span>Alla steg</span>
+          </button>
+          <button
+            id="info-btn"
+            class="icon-btn"
+            aria-haspopup="dialog"
+            aria-label="Om Provgå"
+            title="Om Provgå"
+          >
+            <i data-icon="info"></i>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="map-panel" aria-label="Karta över promenaden">
+          <div id="map"></div>
+          <div id="map-overlay" aria-hidden="true">
+            <canvas id="labels"></canvas>
+            <svg id="route" width="100%" height="100%">
+              <path class="line shadow"></path>
+              <path class="line border"></path>
+              <path class="line blue"></path>
+              <path class="line walked"></path>
+              <g id="waypoints"></g>
+            </svg>
+            <div class="start-pin"><span>Råsundavägen 77</span></div>
+            <div class="end-pin">
+              <div><i data-icon="flag"></i></div>
+              <span>KINTO</span>
+            </div>
+            <div id="position">
+              <div><i data-icon="location"></i></div>
+            </div>
+          </div>
+          <div id="direction" aria-live="polite">
+            <div class="turn-icon"></div>
+            <div>
+              <h2 id="instruction">Följ Råsundavägen</h2>
+              <p id="detail">Gå rakt fram i 146 m</p>
+            </div>
+          </div>
+          <div class="map-controls">
+            <button
+              id="overview"
+              class="icon-btn"
+              aria-label="Visa hela promenaden"
+              title="Visa hela promenaden"
+            >
+              <i data-icon="focus"></i>
+            </button>
+            <div class="zoom">
+              <button id="closer" class="icon-btn" aria-label="Zooma in" title="Zooma in">
+                <i data-icon="plus"></i>
+              </button>
+              <button id="further" class="icon-btn" aria-label="Zooma ut" title="Zooma ut">
+                <i data-icon="minus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="stats"><i data-icon="walk"></i><strong>6 min</strong><span>442 m</span></div>
+          <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >© OpenStreetMap</a
+          >
+        </section>
+
+        <div
+          id="divider"
+          role="separator"
+          aria-label="Ändra kartans höjd"
+          aria-orientation="horizontal"
+          tabindex="0"
+          aria-valuenow="50"
+          aria-valuemin="28"
+          aria-valuemax="72"
+        >
+          <span></span>
+        </div>
+
+        <section id="view" aria-label="Promenad i ögonhöjd">
+          <div id="stage"></div>
+          <div class="view-top">
+            <div id="mode"><i data-icon="cube"></i>3D-simulering</div>
+            <div class="view-actions">
+              <button
+                id="reset-camera"
+                class="icon-btn"
+                title="Titta framåt"
+                aria-label="Titta framåt"
+                hidden
+              >
+                <i data-icon="center"></i>
+              </button>
+              <button
+                id="gallery-btn"
+                aria-haspopup="dialog"
+                aria-label="Visa gatubilder"
+                title="Visa gatubilder"
+                hidden
+              >
+                <i data-icon="gallery"></i><span>Gatubilder</span>
+              </button>
+              <button id="expand" class="icon-btn" title="Förstora gatuvyn" aria-label="Förstora gatuvyn">
+                <i data-icon="expand"></i>
+              </button>
+            </div>
+          </div>
+          <div id="photo-credit" hidden></div>
+          <div id="look" aria-hidden="true"><i data-icon="look"></i>Dra för att titta runt</div>
+          <div id="arrival" hidden>
+            <strong>Framme vid Dalparkeringen</strong>
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://images.ctfassets.net/8ywbp1i7cjab/se-asset-solna-mall-of-scandinavia-utomhus/ee50eaee9ffd47f2b2c8a9c2b7d9e643/Solna_-_Mall_of_Scandinavia_Utomhus.png"
+              >Se KINTOs stationsbild <i data-icon="external"></i
+            ></a>
+          </div>
+        </section>
+        <a
+          class="credit expanded-credit"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          >© OpenStreetMap</a
+        >
+        <div id="loading" role="status">
+          <img src="./mark.svg" alt="" width="42" height="42" />
+          <p>Förbereder promenaden…</p>
+        </div>
+      </main>
+
+      <footer>
+        <div class="transport">
+          <button class="icon-btn" id="prev" title="Föregående steg" aria-label="Föregående steg">
+            <i data-icon="prev"></i>
+          </button>
+          <button class="icon-btn" id="play" title="Spela upp" aria-label="Spela upp" disabled>
+            <i data-icon="play"></i>
+          </button>
+          <button class="icon-btn" id="next" title="Nästa steg" aria-label="Nästa steg">
+            <i data-icon="next"></i>
+          </button>
+        </div>
+        <div class="timeline">
+          <span id="current">0:00</span>
+          <div class="seek">
+            <div class="track">
+              <div class="elapsed"></div>
+              <div id="ticks"></div>
+            </div>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="45"
+              value="0"
+              step="0.01"
+              aria-label="Spola i promenaden"
+            />
+          </div>
+          <span>0:45</span>
+        </div>
+        <div class="speed">
+          <button
+            id="speed"
+            aria-expanded="false"
+            aria-controls="rates"
+            title="Ändra hastighet"
+            aria-label="Uppspelningshastighet"
+          >
+            <span>1×</span><i data-icon="down"></i>
+          </button>
+          <div id="rates" hidden></div>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="steps" aria-labelledby="steps-title">
+      <div class="dialog-head">
+        <h2 id="steps-title">Alla steg</h2>
+        <button class="close icon-btn" aria-label="Stäng"><i data-icon="close"></i></button>
+      </div>
+      <p class="meta">Råsundavägen 77 till KINTO · 442 m · 6 min</p>
+      <ol></ol>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="dialog-head">
+        <h2 id="gallery-title">Gatubilder</h2>
+        <button class="close icon-btn" aria-label="Stäng"><i data-icon="close"></i></button>
+      </div>
+      <p>Hoppa till en bild och dra för att se dig omkring.</p>
+      <div id="pictures"></div>
+      <p id="gallery-credit"></p>
+    </dialog>
+    <dialog id="info" aria-labelledby="info-title">
+      <div class="dialog-head">
+        <h2 id="info-title">Om Provgå</h2>
+        <button class="close icon-btn" aria-label="Stäng"><i data-icon="close"></i></button>
+      </div>
+      <p>
+        Förhandsvisa promenaden från Råsundavägen 77 i Solna till KINTO Share vid Mall of Scandinavia,
+        Pyramidvägen 9C. Målet är utomhusparkeringen. Kontrollera bilens plats i KINTO-appen.
+      </p>
+      <h3>Karta och gatubilder</h3>
+      <p>
+        3D-vyn följer terrängens höjd. Hus, hållplatser och parkering är förenklade efter kartor och foton.
+        Träd och bilar är ungefärligt placerade. Vid Dalvägen och målet visas riktiga gatubilder. Kameran kan
+        stå en bit från gångvägen.
+      </p>
+      <p>
+        <a
+          href="https://nyatunnelbanan.se/arenastaden/arbeten/dalvagen-hagalund"
+          target="_blank"
+          rel="noopener"
+          >Tunnelbanebygget</a
+        >
+        kan påverka vägen. Följ skyltarna på plats.
+      </p>
+      <h3>Kontroller</h3>
+      <p>
+        Dra i gatuvyn för att se dig omkring. Dra i mittenstrecket för att ändra höjden. Mellanslag spelar
+        eller pausar, piltangenterna byter steg.
+      </p>
+      <h3>Källor</h3>
+      <p>
+        Kartdata ©
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >OpenStreetMap-bidragsgivare</a
+        >
+        (ODbL). Gångrutt via
+        <a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">OSRM / FOSSGIS</a>.
+        Markhöjder från Lantmäteriet via
+        <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">Mapterhorn</a>.
+      </p>
+      <div id="sources"></div>
+    </dialog>
+  </body>
+</html>
